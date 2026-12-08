@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Runs only once the app has a package.json (after the first AI Studio sync).
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for Node project
+        id: detect
+        run: |
+          if [ -f package.json ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.detect.outputs.found == 'true'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.detect.outputs.found == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.detect.outputs.found == 'true'
+        run: npm run build --if-present
+
+      - name: Guard against committed secrets
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|serviceAccount.*\.json$|firebase-adminsdk.*\.json$'; then
+            echo "A secrets file is committed. Remove it and rotate the key."
+            exit 1
+          fi
