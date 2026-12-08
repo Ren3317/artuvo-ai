@@ -1,9 +1,0 @@
-# Replace @Ren3317 with the repo owner's GitHub username.
-# These files define Artuvo's guardrails, so the owner reviews every change.
-
-/prompts/                 @Ren3317
-/firestore.rules          @Ren3317
-/storage.rules            @Ren3317
-/.env.example             @Ren3317
-/.github/                 @Ren3317
-/docs/ai-use-and-data-policy.md  @Ren3317
