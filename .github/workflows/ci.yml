@@ -21,11 +21,11 @@ jobs:
         if: steps.detect.outputs.found == 'true'
         with:
           node-version: 20
-          cache: npm
+          
 
       - name: Install dependencies
         if: steps.detect.outputs.found == 'true'
-        run: npm ci
+        run: npm install
 
       - name: Build
         if: steps.detect.outputs.found == 'true'
