@@ -90,6 +90,7 @@ See [docs/architecture.md](docs/architecture.md) for how the pieces fit together
 - [System instructions](prompts/system-instructions.md)  
 - [Test cases](prompts/test-cases.md)  
 - [Research](docs/research/README.md)
+- [Firebase plan (planned)](docs/firebase-plan.md)
 
 ## Team
 
